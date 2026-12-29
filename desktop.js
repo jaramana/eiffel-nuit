@@ -184,12 +184,12 @@
   let wall = "Zenith", glittering = true;
   let note = `10 December 2026
 
-18:58  rain, cold
-18:59  evening, dark
-19:27  apart
-20:07  quiet
-20:29  solitude
-20:31  hum`;
+18:58  Cold and rainy
+18:59  Dark evening
+19:27  Solace
+20:07  Tranquil
+20:29  Solitude
+20:31  Humming`;
 
   const paper = (name = wall, small = "") => `img/wallpapers/${name.toLowerCase()}${small}.avif`;
 
