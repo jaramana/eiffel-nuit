@@ -278,10 +278,10 @@
       area.value = note;
       area.addEventListener("input", () => note = area.value);
     } },
-    bin: { title: "Recycle Bin", icon: ICONS.bin, size: [300, 250], fill: body => {
+    bin: { title: "Trash", icon: ICONS.bin, size: [300, 250], fill: body => {
       folder(body, TOILET);
-      body.insertAdjacentHTML("beforeend", `<div class="row"><button class="key">Empty Recycle Bin</button><p class="status">1 photo</p></div>`);
-      $(".key", body).addEventListener("click", () => alert("Recycle Bin", "Cannot delete red-room.jpg. The file is in use."));
+      body.insertAdjacentHTML("beforeend", `<div class="row"><button class="key">Empty Trash</button><p class="status">1 photo</p></div>`);
+      $(".key", body).addEventListener("click", () => alert("Trash", "Cannot delete red-room.jpg. The file is in use."));
     } },
   };
   document.addEventListener("mode", ({ detail }) => {
@@ -305,7 +305,7 @@
 
   os.addEventListener("click", event => {
     const button = event.target.closest("button");
-    if (button && !button.matches("[data-play], .leave") && button.textContent !== "Empty Recycle Bin") sound("click");
+    if (button && !button.matches("[data-play], .leave") && button.textContent !== "Empty Trash") sound("click");
     if (!event.target.closest(".menu, .start") || button?.closest(".menu")) toggleMenu(false);
     if (button?.dataset.run) run(button.dataset.run);
   });
