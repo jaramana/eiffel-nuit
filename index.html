@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eiffel Nuit</title>
+<meta name="description" content="An evening at the Eiffel Tower on 10 December 2026, in pictures, colours, letters and sounds.">
+<meta name="theme-color" content="#090905">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eiffel Nuit">
+<meta property="og:description" content="An evening at the Eiffel Tower on 10 December 2026, in pictures, colours, letters and sounds.">
+<meta property="og:url" content="https://jaramana.github.io/eiffel-nuit/">
+<meta property="og:image" content="https://jaramana.github.io/eiffel-nuit/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Eiffel Tower lit gold from below, with the words Eiffel Nuit.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/rivet.webp">
+<link rel="preload" href="fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/old-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="booklet.css">
+<link rel="stylesheet" href="desktop.css">
+</head>
+<body>
+
+<a class="mark" href="#top">Eiffel <i>Nuit</i></a>
+<button class="eclipse" aria-pressed="false">Eclipse</button>
+<button class="rivet" aria-pressed="false" aria-label="Sound of the tower"><img src="img/rivet.webp" alt=""></button>
+<p class="clock" aria-hidden="true"><i></i><span>18:58</span></p>
+
+<div class="opening" id="top">
+<header class="cover">
+  <img class="cover-photo" src="img/story/09-foot-axis.avif" alt="The Eiffel Tower lit gold from below, its tip in low cloud.">
+  <canvas aria-hidden="true"></canvas>
+  <h1 class="logo"><span class="eiffel">Eiffel</span> <span class="nuit">Nuit</span></h1>
+</header>
+</div>
+
+<!--
+  The story. To reorder it, move the figures.
+
+  data-time   when the picture was taken, for the clock
+  data-air    a loop from snd/air/ and its volume
+  data-tint   the colour the picture gave
+  --x --w     distance from the left in percent, and the largest width
+-->
+<main>
+
+<section class="walk approach">
+  <figure class="stop" data-time="18:58" data-air="far .14" style="--x:14;--w:250px"><img src="img/story/01-approach-rooftop.avif" alt="Night. The lit tip of the Eiffel Tower behind the roof of a stone apartment building."><figcaption>raining, windy, cold</figcaption></figure>
+  <figure class="stop" data-time="18:59" data-air="far .2" data-tint="feuillage" style="--x:62;--w:230px"><img src="img/story/03-approach-hidden-trees.avif" alt="The tower glowing through a screen of black trees." loading="lazy"><figcaption>evening, night</figcaption></figure>
+</section>
+
+<!-- The tower stands still beside the pictures, and a lit lift climbs it. --rise is its height, from 0 to 1. -->
+<section class="walk up">
+  <div class="track" aria-hidden="true"><div class="tower"><canvas class="beacon"></canvas><i class="lift"></i></div></div>
+  <figure class="stop" data-time="19:02" data-air="far .3" style="--x:2;--w:250px"><video data-poster="img/story/08-approach-sparkle-halo.avif" muted loop playsinline preload="none" aria-label="White lights glitter across the tower on the hour."><source src="img/story/08-approach-sparkle-halo.av1.mp4" type='video/mp4; codecs="av01.0.04M.10"'><source src="img/story/08-approach-sparkle-halo.mp4" type="video/mp4"></video></figure>
+  <figure class="stop" data-time="19:27" data-air="far .4" style="--x:26;--w:290px"><img src="img/story/10-foot-racing-clouds.avif" alt="Clouds racing behind the tower, seen from its foot." loading="lazy"><figcaption>empty</figcaption></figure>
+  <figure class="stop" data-time="19:54" data-air="tower .25" style="--x:6;--w:250px"><img src="img/story/12-lift-window-rain.avif" alt="The lift window covered in rain, gold light behind it." loading="lazy"></figure>
+  <figure class="stop" data-time="19:55" data-air="tower .4" style="--x:30;--w:230px"><video data-poster="img/story/13-lift-ascent.avif" muted loop playsinline preload="none" aria-label="Gold girders fall past as the lift climbs."><source src="img/story/13-lift-ascent.av1.mp4" type='video/mp4; codecs="av01.0.04M.10"'><source src="img/story/13-lift-ascent.mp4" type="video/mp4"></video></figure>
+  <figure class="stop" data-time="19:58" data-air="summit .5" data-tint="phare" style="--x:4;--w:290px"><img src="img/story/15-summit-beacon.avif" alt="From the summit, the blue beam crosses the sky above the Champ de Mars." loading="lazy"></figure>
+  <figure class="stop" data-time="20:00" data-air="summit .8" style="--x:28;--w:230px"><video data-poster="img/story/17-summit-red-sparkle.avif" muted loop playsinline preload="none" aria-label="Steel at the summit, lit red, flickering as the tower glitters."><source src="img/story/17-summit-red-sparkle.av1.mp4" type='video/mp4; codecs="av01.0.04M.10"'><source src="img/story/17-summit-red-sparkle.mp4" type="video/mp4"></video></figure>
+</section>
+
+<section class="eyes" data-air="summit 1">
+  <p>closed eyes</p>
+  <p>rain and wind</p>
+  <p>tower swaying</p>
+</section>
+
+<section class="walk city">
+  <figure class="stop" data-time="20:07" data-air="summit .1" style="--x:52;--w:260px"><img src="img/story/18-summit-city-lights.avif" alt="Paris from the top at night, thousands of small lights." loading="lazy"><figcaption>quiet, elevated</figcaption></figure>
+  <figure class="stop cities" data-time="20:14" data-air="summit .14">
+    <img style="--at:100.7" src="img/story/city-baghdad.avif" alt="The summit panel for Baghdad. 3 863 km, and the Baghdad Tower at 205 m." loading="lazy">
+    <img style="--at:108.6" src="img/story/city-damascus.avif" alt="The summit panel for Damascus. 3 278 km, and the Damascus Tower at 104 m." loading="lazy">
+    <img style="--at:282" src="img/story/city-havana.avif" alt="The summit panel for Havana. 7 718 km, and the Focsa building at 121 m." loading="lazy">
+  </figure>
+</section>
+
+<section class="walk down">
+  <div class="track" aria-hidden="true"><div class="tower"><i class="lift"></i></div></div>
+  <figure class="stop" data-time="20:25" data-air="tower .3" style="--x:62;--w:260px"><img src="img/story/22-descent-look-up.avif" alt="Looking up through the tower from the stairs." loading="lazy"></figure>
+  <figure class="stop" data-time="20:29" data-air="cables .4" style="--x:40;--w:290px"><img src="img/story/27-descent-stairs.avif" alt="Empty steel stairs, wet, caged in mesh, turning at a landing." loading="lazy"><figcaption>walking down</figcaption></figure>
+  <figure class="stop" data-time="20:31" data-air="cables .75" style="--x:66;--w:230px"><video data-poster="img/story/25-descent-cables.avif" muted loop playsinline preload="none" aria-label="Lift cables tremble between the girders."><source src="img/story/25-descent-cables.av1.mp4" type='video/mp4; codecs="av01.0.04M.10"'><source src="img/story/25-descent-cables.mp4" type="video/mp4"></video><figcaption>sounds of the tower</figcaption></figure>
+  <figure class="stop" data-time="20:34" data-air="tower 1" data-tint="or" style="--x:42;--w:280px"><img src="img/story/31-descent-gold-beam.avif" alt="One wide riveted beam, lit gold, and the dark city beside it." loading="lazy"></figure>
+</section>
+
+<section class="walk ground">
+  <figure class="stop" data-time="20:40" data-air="tower .28" data-tint="brun" style="--x:22;--w:240px"><img src="img/story/35-paint-skin.avif" alt="Thick brown paint, rippled and blistered like skin." loading="lazy"></figure>
+  <figure class="stop" data-time="20:46" data-air="tower .1" data-tint="rouge" style="--x:60;--w:210px"><img src="img/story/37-red-room-stall.avif" alt="A washroom where everything is red." loading="lazy"></figure>
+</section>
+
+<section class="plate letters" data-air="far .1" aria-labelledby="letters-title">
+  <h2 id="letters-title">Letters</h2>
+  <div class="faces">
+    <div class="sans"><p class="specimen">Eiffel</p><p class="glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p><p><b>Josefin Sans</b><br>Titles and short words</p></div>
+    <div class="serif"><p class="specimen"><i>Nuit</i></p><p class="glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br><i>abcdefghijklmnopqrstuvwxyz</i></p><p><b>Old Standard</b><br>Reading and captions</p></div>
+  </div>
+</section>
+
+<section class="plate sounds" data-air="far 0" aria-labelledby="sounds-title">
+  <h2 id="sounds-title">Sound</h2>
+  <ul>
+    <li><button data-sound="startup"><b>Open</b><span>The hum of the stairs, four bells, rain</span></button></li>
+    <li><button data-sound="click"><b>Tap</b><span>A rivet</span></button></li>
+    <li><button data-sound="notify"><b>Notice</b><span>Two bells, one drop</span></button></li>
+    <li><button data-sound="error"><b>Alarm</b><span>A siren, streets away</span></button></li>
+    <li><button data-sound="shutdown"><b>Close</b><span>Four bells going down, then the hum</span></button></li>
+    <li><button data-sound="ringtone"><b>Ring</b><span>A waltz in D minor</span></button></li>
+  </ul>
+</section>
+
+<section class="plate colour" data-air="far .1" aria-labelledby="colour-title">
+  <h2 id="colour-title">Colour</h2>
+  <div class="columns"></div>
+</section>
+
+</main>
+
+<section class="scene" id="machine" data-time="20:47" data-air="far .12" aria-label="Straight up between the four legs">
+  <div class="stage">
+  <div class="monitor">
+    <div class="screen" data-power="on">
+      <div class="os" inert>
+        <div class="sky" aria-hidden="true"></div>
+        <div class="icons"></div>
+        <div class="windows"></div>
+        <div class="balloon" role="status" hidden></div>
+        <div class="menu" id="nuit-menu" hidden></div>
+        <div class="taskbar">
+          <button class="start" aria-expanded="false" aria-controls="nuit-menu"><img src="img/rivet.webp" alt="">Nuit</button>
+          <div class="tasks"></div>
+          <div class="tray"><button class="mute" aria-pressed="false"></button><time></time></div>
+        </div>
+      </div>
+      <div class="splash" aria-hidden="true"><p>Eiffel <i>Nuit</i></p><span></span></div>
+      <p class="goodbye" role="status"></p>
+      <button class="wake">Switch on</button>
+    </div>
+    <img class="case" src="img/monitor.avif" alt="" loading="lazy">
+    <div class="chin" inert><i class="lamp"></i><button class="power" aria-label="Power" aria-pressed="true"></button></div>
+  </div>
+  </div>
+</section>
+
+<section class="plate downloads" aria-labelledby="downloads-title">
+  <h2 id="downloads-title">Downloads</h2>
+  <ul>
+    <li><a href="downloads/eiffel-nuit-style-sheet.pdf" download><b>Style sheet</b><span>Colours, letters and sounds on one page</span><i data-size="sheet"></i></a></li>
+    <li><a href="downloads/eiffel-nuit-css.zip" download><b>CSS</b><span>The same colours and letters for a website, with the fonts</span><i data-size="css"></i></a></li>
+    <li><a href="sparkle.js" download="eiffel-nuit-sparkle.js"><b>Sparkle</b><span>The lights, for any website</span><i data-size="sparkle"></i></a></li>
+    <li><a href="downloads/eiffel-nuit-sounds.zip" download><b>Sounds</b><span>Five WAV files and the ringtone</span><i data-size="sounds"></i></a></li>
+    <li><a href="downloads/eiffel-nuit-ringtone.mid" download><b>Ringtone</b><span>A waltz in D minor</span><i data-size="ringtone"></i></a></li>
+    <li><a href="downloads/eiffel-nuit.themepack" download><b>Windows theme</b><span>Wallpapers, sounds and dark mode</span><i data-size="theme"></i></a></li>
+    <li><a href="wallpapers/eiffel-nuit-wallpapers.zip" download><b>Wallpapers</b><span>All twelve, or pick one below</span><i data-size="wallpapers"></i></a></li>
+  </ul>
+  <div class="pack"></div>
+</section>
+
+<section class="plate making" aria-labelledby="making-title">
+  <h2 id="making-title">Making of</h2>
+
+  <article class="wide">
+    <h3>10 December 2026, 18:58 to 20:47</h3>
+    <div class="roll"></div>
+  </article>
+
+  <article>
+    <h3>References</h3>
+    <div class="thumbs refs">
+      <figure><a href="https://themopfoundation.org/es/exhibitions/david-sims"><img src="img/making/ref-mop.avif" alt="The MOP Foundation page for David Sims." loading="lazy"></a><figcaption>MOP Foundation, David Sims</figcaption></figure>
+      <figure><a href="https://www.zara.com/es/es/benito-antonio-mkt18018.html"><img src="img/making/ref-zara-benito.avif" alt="Zara’s Benito Antonio page." loading="lazy"></a><figcaption>Zara, Benito Antonio</figcaption></figure>
+      <figure><a href="https://www.zara.com/es/es/man-depor-x-zara-store-locator-mkt20772.html"><img src="img/making/ref-zara-deportivo.avif" alt="Zara’s Deportivo page." loading="lazy"></a><figcaption>Zara, Deportivo</figcaption></figure>
+      <figure><a href="https://www.toureiffel.paris/en"><img src="img/making/ref-tower.avif" alt="The official Eiffel Tower website." loading="lazy"></a><figcaption>Eiffel Tower website</figcaption></figure>
+      <figure><a href="https://www.deviantart.com/xstyleone/art/RevoBlack-Style-4-150879649"><img src="img/making/ref-revo.avif" alt="A preview picture for the Revo Black theme for Windows XP." loading="lazy"></a><figcaption>Revo Black, XstyleOne, 2010</figcaption></figure>
+    </div>
+  </article>
+
+  <article>
+    <h3>Dropped</h3>
+    <div class="thumbs">
+      <figure><img src="img/making/page-1.avif" alt="A full-screen tower with drawn rain and light." loading="lazy"><figcaption>First page</figcaption></figure>
+      <figure><img src="img/making/page-2.avif" alt="Small photographs scattered on a dark fog." loading="lazy"><figcaption>Second page</figcaption></figure>
+      <figure><img src="img/making/logo-a.avif" alt="Eiffel in heavy capitals, Night in a gold copperplate script." loading="lazy"><figcaption>Logo in script</figcaption></figure>
+      <figure><img src="img/making/logo-c.avif" alt="Eiffel in a high-contrast poster serif, with a gold script." loading="lazy"><figcaption>Logo in poster serif</figcaption></figure>
+      <figure><img src="img/making/eclipse-warm.avif" alt="A cream disc with gold rays behind dark lettering." loading="lazy"><figcaption>Warm eclipse</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="wide">
+    <h3>The hum</h3>
+    <div class="hum"><figure class="chart"></figure><p>The steel hums a low D and A on the stairs. The bells are tuned to it. The hum is recorded, and the bells, rain, rivet and siren are synthesized.</p></div>
+  </article>
+</section>
+
+<footer>
+  <p>Photographs, film and hum from 10 December 2026. Fonts are Josefin Sans, Old Standard and Open Sans. Built with Claude Code. Reference pictures belong to their owners. Not affiliated with Microsoft, Compaq or the Eiffel Tower.</p>
+</footer>
+
+<div class="negative" aria-hidden="true"></div>
+
+<script src="palette.js"></script>
+<script src="wallpapers.js"></script>
+<script src="downloads.js"></script>
+<script src="making-data.js"></script>
+<script src="sparkle.js"></script>
+<script src="booklet.js"></script>
+<script src="story.js"></script>
+<script src="desktop.js"></script>
+<script src="making.js"></script>
+</body>
+</html>

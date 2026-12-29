@@ -1,0 +1,187 @@
+/* The machine. --case runs from 0, a photograph, to 1, a screen in its case. */
+
+.scene { --case: 0; height: 260svh; background: #090905; }
+.stage { position: sticky; top: 0; display: grid; align-content: center; height: 100svh; overflow: hidden; }
+.stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse min(634px, 92vw) min(504px, 56svh, 84vw) at 50% 48%, #573403, #361e00 40%, #09090500 74%); opacity: 0; transition: opacity 2.5s; }
+.known .stage:has([data-power=on])::before { opacity: 1; }
+
+/*
+  .monitor is the size of the glass, always 4:3. The case hangs over it, with a hole where the glass is.
+  tools/build_monitor.py prints the shares for .case. --middle is the middle of the case, and --fit shrinks everything alike.
+*/
+.monitor {
+  --glass: 520px; --middle: 64.17%;
+  position: absolute; left: calc(50% - var(--glass) / 2); top: 50%; width: var(--glass); height: calc(var(--glass) * .75);
+  transform-origin: 50% 0;
+  transform: scale(calc(var(--fit, 1) * (.72 + .28 * var(--case)))) translateY(calc(-50% + (50% - var(--middle)) * var(--case)));
+}
+.small .monitor { --glass: 380px; }
+.screen { position: absolute; inset: 0; overflow: hidden; isolation: isolate; background: #0b0a07; }
+
+/*
+  Faint scan lines and darker corners, like a tube. --lines is their strength from 0 to 1.
+  They fade in with the case, and the rows stay 3 px apart at every size of the monitor.
+*/
+.screen { --lines: .25; --row: calc(3px / var(--fit, 1)); }
+.screen::before, .screen::after { content: ""; position: absolute; inset: 0; z-index: 6000; opacity: calc(var(--lines) * var(--case)); pointer-events: none; }
+.screen::before { background: repeating-linear-gradient(#fff 0 calc(var(--row) * .45), #4c4c55 calc(var(--row) * .72) calc(var(--row) * .82), #fff var(--row)); mix-blend-mode: multiply; }
+.screen::after { background: radial-gradient(ellipse 75% 75%, #0000 60%, #0009); }
+.screen .os { filter: brightness(calc(1 + .28 * var(--lines) * var(--case))); }
+
+.case { position: absolute; left: -14.25%; top: -25.67%; width: 128.5%; height: 179.67%; max-width: none; pointer-events: none; opacity: var(--case); }
+.chin { opacity: var(--case); }
+.chin > * { position: absolute; left: 86.25%; top: var(--y); translate: -50% -50%; }
+.power { --y: 116.7%; width: 9%; height: 11%; border-radius: 50%; }
+.lamp { --y: 111.8%; width: 5px; height: 5px; border-radius: 50%; background: #3d4a2a; }
+.chin:has([aria-pressed=true]) .lamp { background: #c4f08a; box-shadow: 0 0 7px 1px #8fd13f; }
+
+/* The desktop fills in like an old one, taskbar first and then the icons one by one. */
+.scene:not(.known) :is(.icon, .taskbar) { visibility: hidden; }
+.known .icon { animation: pop .01s backwards calc(.5s + var(--i) * .14s); }
+@keyframes pop { from { opacity: 0; } }
+.sky { position: absolute; inset: 0; }
+
+
+/* On, starting, off */
+
+.os { position: absolute; inset: calc(8px * var(--case)) calc(9px * var(--case)); border-radius: calc(6px * var(--case)); overflow: hidden; visibility: hidden; background: #222c44 center / cover; user-select: none; }
+[data-power=on] .os { visibility: visible; animation: warm .5s; }
+@keyframes warm { from { opacity: 0; } }
+
+.wake { position: absolute; inset: 0; width: 100%; color: #a08f74; font: 400 22px/1 var(--sans); }
+.wake:hover { color: #fbc875; }
+.wake:focus-visible { outline-offset: -8px; }
+.screen:not([data-power=off]) .wake { display: none; }
+
+.splash, .goodbye { position: absolute; inset: 0; display: none; place-content: center; text-align: center; background: #090905; color: #efe6d6; }
+[data-power=boot] .splash { display: grid; gap: 34px; animation: tube .35s; }
+.splash p { font: 700 clamp(44px, 9vw, 72px)/1 var(--sans); letter-spacing: -.02em; }
+.splash i { font: italic 400 1.05em/1 var(--serif); }
+.splash span { height: 8px; background: linear-gradient(90deg, #573403, #fbc875, #573403, #fbc875, #573403); background-size: 200%; animation: load 1.6s linear infinite; }
+@keyframes tube { from { transform: scaleY(.01); filter: brightness(4); } }
+@keyframes load { to { background-position: -200% 0; } }
+[data-power=goodbye] .goodbye { display: grid; padding: 24px; color: #e5a320; font: 400 20px/1.3 var(--sans); }
+
+
+/* Surfaces */
+
+.os {
+  --face: #222c44; --well: #0a0d14; --text: #efe6d6; --pick: #41598f;
+  --raised: inset -1px -1px #05080f, inset 1px 1px #7683a5, inset -2px -2px #151d31, inset 2px 2px #3c4764;
+  --sunk: inset 1px 1px #05080f, inset -1px -1px #59658a, inset 2px 2px #10172a, inset -2px -2px #323c54;
+  color: var(--text); font: 400 13px/1.35 "Open Sans", sans-serif;
+}
+.os :focus-visible { outline: 1px dotted #fbc875; outline-offset: -4px; }
+.os .key { min-width: 68px; min-height: 26px; padding: 3px 10px; background: var(--face); box-shadow: var(--raised); }
+.os .key:active, .os .key[aria-pressed=true] { box-shadow: var(--sunk); }
+.os .well { background: var(--well); box-shadow: var(--sunk); padding: 3px; }
+
+
+/* Icons */
+
+.icons { position: absolute; inset: 7px auto 36px 6px; display: flex; flex-flow: column wrap; align-content: flex-start; gap: 1px; }
+.icon { display: grid; justify-items: center; align-content: start; gap: 3px; width: 68px; padding: 3px 2px; font-size: 12px; line-height: 1.2; }
+.icon svg { width: 29px; height: 29px; filter: drop-shadow(0 1px 2px #000a); }
+.icon span { padding: 0 5px 1px; background: #0a0d14b8; }
+.icon:hover span, .icon:focus-visible span { background: var(--pick); }
+
+
+/* Windows */
+
+.win {
+  position: absolute; display: flex; flex-direction: column; min-width: 240px; min-height: 130px; max-width: 100%; max-height: calc(100% - 34px);
+  padding: 4px; background: var(--face); box-shadow: var(--raised), 3px 5px 18px #0008; overflow: hidden; resize: both;
+}
+.win:focus { outline: none; }
+.win[hidden], .menu[hidden], .balloon[hidden] { display: none; }
+.win.fresh { pointer-events: none; }
+.win.full { inset: 0 0 34px !important; width: auto !important; height: auto !important; max-height: none; resize: none; }
+.bar { display: flex; align-items: center; gap: 7px; flex: none; height: 26px; padding: 0 3px 0 6px; background: linear-gradient(90deg, #323c54, #222c44); color: #b0b6c6; font-weight: 600; cursor: default; touch-action: none; }
+.active .bar { background: linear-gradient(90deg, #573403, #774e1b 55%, #bf8605); color: #fff; }
+.bar svg { width: 18px; height: 18px; flex: none; }
+.bar span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bar button { display: grid; place-items: center; width: 22px; height: 20px; padding: 0; color: var(--text); background: var(--face); box-shadow: var(--raised); }
+.bar button:active { box-shadow: var(--sunk); }
+.bar button svg { width: 12px; height: 12px; }
+.body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+.status { flex: none; padding: 5px 8px; box-shadow: inset 1px 1px #10172a, inset -1px -1px #3c4764; }
+
+.files { overscroll-behavior: contain; flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); align-content: start; gap: 6px; padding: 12px !important; }
+.files button { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 6px 2px; font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; }
+.files img { width: 78px; height: 104px; object-fit: cover; }
+.files button:hover span, .files button:focus-visible span { background: var(--pick); }
+
+.view { flex: 1; min-height: 0; display: grid; place-items: center; }
+.view img, .view video { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; position: absolute; inset: 3px; margin: auto; }
+.view { position: relative; }
+.row { display: flex; align-items: center; gap: 8px; flex: none; }
+.row .status { flex: 1; min-width: 0; }
+
+.note { flex: 1; resize: none; width: 100%; padding: 12px !important; border: 0; color: var(--text); font: 400 18px/1.45 var(--serif); user-select: text; }
+.form { padding: 10px 10px 12px; gap: 14px; overflow: auto; }
+.form fieldset { border: 1px solid #59658a; padding: 8px 12px 12px; }
+.form legend { padding: 0 6px; }
+.events { list-style: none; padding: 3px; }
+.events button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; text-align: left; }
+.events button:hover, .events button:focus-visible { background: var(--pick); }
+.events svg { width: 18px; height: 18px; }
+.form label { display: flex; align-items: center; gap: 9px; min-height: 28px; }
+.form input { accent-color: #e5a320; }
+.form input[type=range] { flex: 1; min-width: 0; }
+.walls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.walls label { display: grid; gap: 4px; cursor: pointer; }
+.walls input { position: absolute; opacity: 0; }
+.walls i { display: block; aspect-ratio: 4 / 3; background: #222c44 center / cover; box-shadow: 0 0 0 1px #05080f; }
+.walls input:checked + i { box-shadow: 0 0 0 3px #e5a320; }
+.walls input:focus-visible + i { outline: 2px dotted #fff; outline-offset: 4px; }
+.walls span { font-size: 13px; }
+
+.alert { resize: none; min-height: 0; }
+.alert .body { padding: 18px 16px 12px; gap: 18px; }
+.alert .row { gap: 16px; }
+.alert .row svg { width: 42px; height: 42px; flex: none; }
+.alert .key { align-self: center; }
+
+
+/* Taskbar */
+
+.taskbar { position: absolute; inset: auto 0 0; z-index: 5000; display: flex; gap: 4px; height: 34px; padding: 4px; background: var(--face); box-shadow: inset 0 1px #7683a5; }
+.taskbar button { padding: 0 9px; box-shadow: var(--raised); }
+.taskbar button:active, .taskbar button[aria-pressed=true], .taskbar button[aria-expanded=true] { box-shadow: var(--sunk); }
+.start { display: flex; align-items: center; gap: 7px; font: italic 400 18px/1 var(--serif); }
+.start img { width: 18px; height: 18px; }
+.tasks { flex: 1; min-width: 0; display: flex; gap: 4px; }
+.tasks button { flex: 0 1 160px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left; font-size: 13px; }
+.tasks button[aria-pressed=true] { background: #323c54; font-weight: 600; }
+.tray { display: flex; align-items: center; gap: 2px; padding: 0 9px 0 3px; box-shadow: var(--sunk); }
+.tray button { box-shadow: none !important; padding: 0 6px; height: 100%; }
+.tray svg { display: block; width: 18px; height: 18px; }
+
+.menu { position: absolute; left: 4px; bottom: 34px; z-index: 5001; width: 200px; padding: 4px 4px 4px 34px; background: var(--face); box-shadow: var(--raised), 3px 5px 18px #0008; }
+.menu::before { content: "Eiffel Nuit"; position: absolute; inset: 4px auto 4px 4px; width: 26px; padding: 8px 0; background: linear-gradient(#bf8605, #573403); color: #fff; font: 700 15px/26px var(--sans); writing-mode: vertical-rl; rotate: 180deg; }
+.menu button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 6px 8px; text-align: left; }
+.menu button:hover, .menu button:focus-visible { background: var(--pick); }
+.menu svg { width: 20px; height: 20px; }
+.menu hr { border: 0; border-top: 1px solid #05080f; border-bottom: 1px solid #59658a; margin: 4px 2px; }
+
+.balloon { position: absolute; right: 12px; bottom: 50px; z-index: 4999; width: min(220px, 80%); padding: 11px; background: #fbc875; color: #11110b; border-radius: 6px; box-shadow: 0 4px 16px #0009; }
+.balloon p { padding-right: 26px; }
+.balloon .go { margin-top: 8px; padding: 4px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.balloon .shut { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; padding: 9px; }
+.balloon svg { display: block; width: 14px; height: 14px; }
+
+@media (max-width: 760px) { .scene { height: 220svh; } }
+
+.small .win:not(.alert) { inset: 0 0 40px !important; width: auto !important; height: auto !important; max-height: none; resize: none; }
+.small .win:not(.alert) .grow { display: none; }
+.small .bar { height: 36px; }
+.small .bar button { width: 38px; height: 32px; }
+.small .taskbar { height: 40px; }
+.small .menu { bottom: 40px; }
+.small .balloon { bottom: 52px; }
+.small .icons { bottom: 42px; }
+@media (prefers-reduced-motion: reduce) {
+  [data-power] .os, [data-power] .splash, .splash span, .known .icon { animation: none; }
+  .monitor { transform: scale(var(--fit, 1)) translateY(calc(0% - var(--middle))); }
+  .case, .chin { opacity: 1; }
+}

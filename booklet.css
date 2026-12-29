@@ -1,0 +1,209 @@
+:root {
+  --page: #090905;
+  --ink: #efe6d6;
+  --quiet: #a08f74;
+  --script: #e5a320;
+  --sans: "Josefin Sans", sans-serif;
+  --serif: "Old Standard TT", serif;
+  --edge: clamp(16px, 2vw, 28px);
+  --gutter: max(28px, (100vw - 860px) / 2);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--page); scroll-behavior: smooth; }
+body { color: var(--ink); font: 400 16px/1.45 var(--serif); overflow-x: clip; }
+img, video, canvas, svg { display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; }
+ul { list-style: none; padding: 0; }
+:focus-visible { outline: 2px solid var(--script); outline-offset: 3px; }
+
+h2 { font: 700 26px/1 var(--sans); }
+h3 { font: 700 15px/1.2 var(--sans); }
+
+
+/* The four corners */
+
+.mark, .eclipse, .rivet, .clock { position: fixed; z-index: 5; }
+.mark, .eclipse, .clock { color: #fff; mix-blend-mode: difference; }
+.mark { top: var(--edge); left: var(--edge); font: 700 17px/1 var(--sans); text-decoration: none; }
+.mark i { font: italic 400 18px/1 var(--serif); }
+.eclipse { top: calc(var(--edge) - 14px); right: calc(var(--edge) - 8px); z-index: 9; padding: 14px 8px; font: 400 15px/1 var(--sans); }
+.eclipse[aria-pressed=true] { text-decoration: underline; text-underline-offset: 5px; }
+.rivet { left: calc(var(--edge) - 8px); bottom: calc(var(--edge) - 8px); width: 44px; height: 44px; padding: 8px; opacity: .55; }
+.rivet:hover, .rivet[aria-pressed=true] { opacity: 1; }
+.rivet img { width: 28px; height: 28px; }
+.clock { right: var(--edge); bottom: var(--edge); font: 400 15px/1 "Open Sans", sans-serif; font-variant-numeric: tabular-nums; }
+.clock i { margin-right: 6px; font-style: normal; }
+.rivet, .clock { transition: opacity .6s, visibility .6s; }
+.nearing :is(.rivet, .clock) { opacity: 0; visibility: hidden; }
+.on-cover[data-mode=eclipse] .mark, .at-desktop :is(.mark, .eclipse) { visibility: hidden; }
+
+
+/* Cover */
+
+/* The cover waits for a moment while the lights come on. */
+.opening { height: 145svh; }
+.cover { position: sticky; top: 0; height: 100svh; min-height: 480px; display: grid; place-items: center; overflow: hidden; }
+.cover-photo { position: absolute; inset: 0; margin: auto; width: min(270px, 58vw); height: auto; }
+.cover canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+[data-mode=eclipse] .cover-photo { visibility: hidden; }
+[data-mode=eclipse] .cover canvas { visibility: visible; }
+.logo { position: relative; z-index: 1; font: 700 clamp(56px, 6.4vw, 92px)/1 var(--sans); letter-spacing: -.02em; white-space: nowrap; }
+.logo canvas { visibility: visible !important; }
+.nuit { font: italic 400 1.05em/1 var(--serif); }
+
+
+/* The story */
+
+.walk { position: relative; padding: 16svh 0; }
+.stop { position: relative; width: min(var(--w), 60vw); margin-left: calc(50vw - min(50vw, 480px) + min(100vw, 960px) * var(--x) / 100); }
+.stop ~ .stop { margin-top: 30svh; }
+.stop :is(img, video) { width: 100%; height: auto; }
+.stop img { aspect-ratio: 3 / 4; object-fit: cover; }
+.stop video { aspect-ratio: 9 / 16; object-fit: cover; background: #11110b; }
+.stop figcaption { padding-top: 12px; font-size: 18px; line-height: 1.35; text-wrap: balance; }
+.tint { position: absolute; top: 0; left: calc(100% + 8px); display: flex; gap: 6px; color: inherit; font: 400 13px/12px var(--sans); text-decoration: none; writing-mode: vertical-rl; }
+.tint i { width: 8px; height: 120px; background: linear-gradient(var(--stops)); }
+.tint:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The tower keeps its place while the pictures pass, and stops at the end of its section. */
+.up, .down { position: relative; }
+.track { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.tower { --rise: 0; --tall: 62svh; --top: 25svh; position: sticky; top: var(--top); left: 0; width: calc(var(--tall) * .379); height: var(--tall); margin-left: calc(50% + min(50vw, 480px) * .72 - var(--tall) * .19); }
+/* It stands on the right on the way up and on the left on the way down, and the pictures take the other side. */
+.down .tower { margin-left: calc(50% - min(50vw, 480px) * .72 - var(--tall) * .19); }
+.tower svg { width: 100%; height: 100%; overflow: visible; }
+.tower path { fill: none; stroke: #a87a45; stroke-opacity: .5; stroke-width: 1; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.tower .lace { stroke-opacity: .24; }
+.tower canvas { opacity: var(--glow, 1); }
+.tower .beacon { position: absolute; top: calc(-1 * var(--top)); left: calc(50% - 50vw); width: 100vw; height: 100svh; max-width: none; opacity: calc(var(--beam, 0) * .45); }
+.lift { position: absolute; left: calc(50% + var(--aside, 0) * 100%); bottom: calc(var(--rise) * 100%); width: 5px; height: 8px; margin-left: -2.5px; border-radius: 2px; background: #fbc875; box-shadow: 0 0 8px 1px #e5a320, 0 0 24px 5px #e5a32055; }
+
+.approach { background: linear-gradient(#090905, #11110b 60%, #1b1307); }
+.up { padding-top: 9svh; background: linear-gradient(#1b1307, #191913 35%, #151d31 75%, #090f1e); }
+.up .track + .stop { margin-top: 10svh; }
+
+.eyes { padding: 42svh 24px; background: #000; text-align: center; font-size: 20px; }
+.eyes p + p { margin-top: 30svh; }
+
+/*
+  A line around the page, like the band around the summit gallery. The page is as wide as the full compass, from north to north.
+  --at is the bearing of a city in degrees. --m is 330 m on the panels, and the ground stands .668 of --m below the top of each picture.
+*/
+.stop.cities { --m: 64px; width: 100%; height: calc(var(--m) * 1.765); margin-inline: 0; }
+.cities::before { content: ""; position: absolute; inset: calc(var(--m) * .668) 0 auto; height: 1px; background: #efe6d6; opacity: .32; }
+.stop.cities img { position: absolute; top: 0; left: calc(var(--at) / 360 * 100%); width: auto; height: 100%; max-width: none; aspect-ratio: auto; opacity: .88; }
+.cities img:first-child { translate: -100%; }
+
+.city { background: linear-gradient(#090f1e, #151d31); }
+.down { background: linear-gradient(#151d31, #191913 45%, #1b1307); }
+.ground { padding-top: 14svh; background: linear-gradient(#1b1307, #090905); }
+
+
+/* The plates of the style book */
+
+.plate { padding: 104px var(--gutter); background: var(--page); color: var(--ink); }
+.plate > h2 { margin-bottom: 32px; }
+
+.letters { --page: #cfc4b0; --ink: #11110b; --quiet: #554730; }
+.faces { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; }
+.specimen { font-size: 68px; line-height: 1; }
+.sans .specimen { font-family: var(--sans); font-weight: 700; letter-spacing: -.02em; }
+.glyphs { padding: 14px 0 20px; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+.sans .glyphs { font-family: var(--sans); }
+
+.sounds { --page: #361e00; --quiet: #d3b48f; }
+.sounds li + li button { border-top: 1px solid #774e1b; }
+.sounds li button {
+  --played: 0%;
+  display: grid; grid-template-columns: 110px 1fr; align-items: baseline; gap: 16px;
+  width: 100%; padding: 13px 12px 10px; text-align: left;
+  background: linear-gradient(90deg, #774e1b var(--played), transparent var(--played));
+}
+.sounds b, .downloads b { font: 700 18px/1.2 var(--sans); }
+.sounds span { color: var(--quiet); }
+.sounds li button:hover b, .downloads li a:hover b { color: var(--script); }
+
+.columns { display: flex; height: 400px; }
+.column { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: linear-gradient(var(--stops)); transition: flex-grow .6s cubic-bezier(.2, .7, .1, 1); }
+.column.open { flex-grow: 3.4; }
+.column > button { position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; gap: 5px; text-align: left; padding: 16px 10px 0; color: #f7f0e2; }
+.column > button span { font: 400 12px/1 "Open Sans", sans-serif; }
+.column > button:focus-visible { outline-offset: -4px; }
+.source { position: absolute; left: 10px; right: 10px; top: 64px; display: grid; gap: 8px; justify-items: start; visibility: hidden; opacity: 0; }
+.open .source { visibility: visible; opacity: 1; transition: opacity .3s .3s; }
+.source figure { position: relative; width: 120px; }
+.source img { width: 100%; height: auto; }
+.source figure i { position: absolute; border: 2px solid #fff; outline: 1px solid #000; }
+.chips { display: flex; width: 100%; }
+.chips button { flex: 1; height: 40px; padding: 0; }
+.source p { font: 400 12px/1.3 "Open Sans", sans-serif; color: #fff; background: #090905; padding: 3px 6px; }
+
+.downloads { --page: #171e01; --quiet: #b3bda0; }
+.downloads li a { display: grid; grid-template-columns: 150px 1fr auto; align-items: baseline; gap: 16px; padding: 11px 0 9px; border-top: 1px solid #475323; text-decoration: none; }
+.downloads li :is(span, i) { color: var(--quiet); }
+.downloads li i { font: 400 13px/1 "Open Sans", sans-serif; }
+.pack { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px 10px; padding-top: 24px; }
+.pack a { font-size: 13px; line-height: 1.3; color: var(--quiet); text-decoration: none; }
+.pack a:hover { color: var(--ink); }
+.pack img { width: 100%; height: auto; aspect-ratio: 16 / 10; margin-bottom: 5px; }
+
+.making { --page: #efe6d6; --ink: #11110b; --quiet: #554730; --script: #774e1b; padding-block: 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px 48px; }
+.making > h2 { margin: 0; }
+.making > h2, .making .wide { grid-column: 1 / -1; }
+.making h3 { margin-bottom: 12px; }
+.making figcaption { padding-top: 5px; font-size: 13px; line-height: 1.3; }
+.roll { display: grid; grid-template-columns: repeat(19, 1fr); gap: 4px; }
+.roll img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 12px; }
+.thumbs img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; box-shadow: 0 0 0 1px #11110b22; }
+.hum { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; align-items: center; }
+
+.chart { position: relative; }
+.chart svg { width: 100%; height: auto; overflow: visible; }
+.chart text { font: 400 11px "Open Sans", sans-serif; fill: #554730; }
+.chart .name { font-weight: 600; fill: #11110b; }
+.chart .axis { stroke: #b0a38e; }
+.chart output { position: absolute; top: 0; padding: 4px 7px; background: #11110b; color: #efe6d6; font: 400 12px/1.3 "Open Sans", sans-serif; white-space: nowrap; pointer-events: none; }
+.chart output:empty { display: none; }
+
+footer { padding: 40px var(--gutter) 88px; font-size: 13px; color: var(--quiet); }
+footer p { max-width: 46em; }
+
+
+/* Eclipse */
+
+.negative { display: none; position: fixed; inset: 0; z-index: 8; background: #fff; mix-blend-mode: difference; pointer-events: none; }
+[data-mode=eclipse] .negative { display: block; }
+
+/* Evidence and downloads keep their true colours in the eclipse. Inverting them twice cancels out. */
+[data-mode=eclipse] :is(.making img, .pack img) { filter: invert(1); }
+
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+@media (max-width: 760px) {
+  .arrived :is(.mark, .eclipse) { visibility: hidden; }
+  .stop { margin-left: calc(var(--x) * .52vw + 2vw); }
+  .tower { --tall: 46svh; --top: 34svh; margin-left: calc(97% - var(--tall) * .379); }
+  .down .tower { margin-left: 3%; }
+  .up .stop { margin-left: calc(var(--x) * .2vw + 3vw); }
+  .down .stop { margin-left: calc(var(--x) * .1vw + 28vw); }
+  .plate { padding-block: 72px; }
+  .faces, .hum { grid-template-columns: 1fr; }
+  .sounds li button { grid-template-columns: 74px 1fr; }
+  .columns { flex-wrap: wrap; height: auto; }
+  .column { flex: 0 0 25%; height: 170px; transition: none; }
+  .column.open { flex-basis: 100%; height: 400px; }
+  .column > button { padding: 14px 8px 0; }
+  .downloads li a { grid-template-columns: 1fr auto; gap: 0 16px; }
+  .downloads li span { grid-row: 2; grid-column: 1 / -1; }
+  .pack { grid-template-columns: repeat(3, 1fr); }
+  .making { grid-template-columns: 1fr; }
+  .roll { grid-template-columns: repeat(10, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .column, .open .source { transition: none; }
+}
