@@ -1,5 +1,5 @@
 {
-  // The tower seen straight on. Heights are in metres, and the feet stand 125 m apart.
+  // The tower seen straight on. Heights are in meters, and the feet stand 125 m apart.
 
   const TOP = 276, TIP = 330, FLOORS = [57.6, 115.7], JOIN = 195;
   const mix = (a, b, t) => a + (b - a) * t;
@@ -173,7 +173,7 @@
   }
 
 
-  // Sound of the tower. Each stop names a loop, and travelling mixes them.
+  // Sound of the tower. Each stop names a loop, and traveling mixes them.
 
   const LOOPS = { far: 8.7, cables: 23.5, tower: 24.5, summit: 14.5671 };
   const rivet = $(".rivet"), gains = {};

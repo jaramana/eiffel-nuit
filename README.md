@@ -1,10 +1,10 @@
 # Eiffel Nuit
 
-A style booklet. Eiffel Tower, 10 December 2026.
+A style booklet. Eiffel Tower, December 10, 2026.
 
 ## Background
 
-One visit, up and down the tower, with letters, sounds, colours and downloads.
+One visit, up and down the tower, with letters, sounds, colors and downloads.
 
 Personal project, not commercial. Not affiliated with the Eiffel Tower,
 Microsoft or Compaq.
@@ -20,9 +20,9 @@ clips and sounds. Claude for development.
 - `booklet.css`, `desktop.css` — styles
 - `story.js` — the tower drawing, the lift, the clock and the tower's sound
 - `desktop.js` — the last scene
-- `booklet.js`, `making.js` — colours, sounds, downloads and the making-of
+- `booklet.js`, `making.js` — colors, sounds, downloads and the making-of
 - `sparkle.js` — the lights, also offered as a download
-- `fonts/` — Josefin Sans, Old Standard and Open Sans, with their licences
+- `fonts/` — Josefin Sans, Old Standard and Open Sans, with their licenses
 - `img/`, `snd/` — pictures, clips and sounds
 - `downloads/`, `wallpapers/` — files for visitors
 

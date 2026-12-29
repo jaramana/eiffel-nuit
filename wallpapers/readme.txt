@@ -1,6 +1,6 @@
 EIFFEL NUIT WALLPAPERS
 
-Twelve desktop pictures, photographed in Paris on 10 December 2026.
+Twelve desktop pictures, photographed in Paris on December 10, 2026.
 Nine at night and three in eclipse, which is the same photo as a negative.
 
 INSTALL

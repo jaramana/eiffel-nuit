@@ -3,7 +3,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const $ = (selector, from = document) => from.querySelector(selector);
 
 
-// Colour columns
+// Color columns
 
 const CHOSEN = ["encre", "minuit", "brume", "brun", "or", "rouge", "feuillage", "phare"];
 const columns = $(".columns");
@@ -19,8 +19,8 @@ function column(id) {
     <button aria-expanded="false"><h3>${name}</h3><span>${ramp[2]}</span></button>
     <div class="source">
       <figure><img src="img/small/${photo}.avif" alt="The photograph ${name} was sampled from." loading="lazy"><i style="left:${left}%;top:${top}%;width:${right - left}%;height:${bottom - top}%"></i></figure>
-      <p>From the photo</p>${chips(raw, "sampled colour")}
-      <p>Refined</p>${chips(ramp, "refined colour")}
+      <p>From the photo</p>${chips(raw, "sampled color")}
+      <p>Refined</p>${chips(ramp, "refined color")}
     </div>`;
   return el;
 }
@@ -93,7 +93,7 @@ void main() {
   float r = length(away);
   vec2 ray = away / max(r, .0001);
 
-  // Walk from this pixel toward the centre and add up the letters on the way.
+  // Walk from this pixel toward the center and add up the letters on the way.
   float light = 0., weight = 1.;
   // Sampling a blurred copy of the letters keeps the beams smooth between steps.
   vec2 stride = (uv - centre) / 120. * .92;

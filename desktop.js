@@ -182,14 +182,14 @@
   const WALLS = ["Zenith", "Clearing", "Paris", "Rain"];
   const EVENTS = { startup: "Start Eiffel Nuit", click: "Click", notify: "Notify", error: "Error", shutdown: "Shut down" };
   let wall = "Zenith", glittering = true;
-  let note = `10 December 2026
+  let note = `10 décembre 2026
 
-18:58  Cold and rainy
-18:59  Dark evening
-19:27  Solace
-20:07  Tranquil
+18:58  Froid et pluvieux
+18:59  Soir sombre
+19:27  Réconfort
+20:07  Tranquille
 20:29  Solitude
-20:31  Humming`;
+20:31  Bourdonnement`;
 
   const paper = (name = wall, small = "") => `img/wallpapers/${name.toLowerCase()}${small}.avif`;
 
@@ -264,7 +264,7 @@
       const eclipse = root.dataset.mode === "eclipse";
       body.innerHTML = `
         <fieldset><legend>Wallpaper</legend><div class="walls">${WALLS.map(name => `<label><input type="radio" name="wall" value="${name}"${name === wall ? " checked" : ""}><i style="background-image:url(${paper(name, "-small")})"></i><span>${name}</span></label>`).join("")}</div></fieldset>
-        <fieldset><legend>Colours</legend><label><input type="radio" name="scheme" value="night"${eclipse ? "" : " checked"}> Nuit</label><label><input type="radio" name="scheme" value="eclipse"${eclipse ? " checked" : ""}> Eclipse</label></fieldset>
+        <fieldset><legend>Colors</legend><label><input type="radio" name="scheme" value="night"${eclipse ? "" : " checked"}> Nuit</label><label><input type="radio" name="scheme" value="eclipse"${eclipse ? " checked" : ""}> Eclipse</label></fieldset>
         <label><input type="checkbox" name="glitter"${glittering ? " checked" : ""}> Sparkle on the hour</label>`;
       body.addEventListener("change", ({ target }) => {
         if (target.name === "wall") return hang(target.value);
@@ -273,15 +273,15 @@
       });
     } },
     notes: { title: "Notes", icon: ICONS.notes, size: [360, 300], fill: body => {
-      body.innerHTML = `<textarea class="note well" aria-label="Note" spellcheck="false"></textarea>`;
+      body.innerHTML = `<textarea class="note well" lang="fr" aria-label="Note" spellcheck="false"></textarea>`;
       const area = $("textarea", body);
       area.value = note;
       area.addEventListener("input", () => note = area.value);
     } },
-    bin: { title: "Bin", icon: ICONS.bin, size: [300, 250], fill: body => {
+    bin: { title: "Recycle Bin", icon: ICONS.bin, size: [300, 250], fill: body => {
       folder(body, TOILET);
-      body.insertAdjacentHTML("beforeend", `<div class="row"><button class="key">Empty bin</button><p class="status">1 photo</p></div>`);
-      $(".key", body).addEventListener("click", () => alert("Bin", "Cannot delete red-room.jpg. The file is in use."));
+      body.insertAdjacentHTML("beforeend", `<div class="row"><button class="key">Empty Recycle Bin</button><p class="status">1 photo</p></div>`);
+      $(".key", body).addEventListener("click", () => alert("Recycle Bin", "Cannot delete red-room.jpg. The file is in use."));
     } },
   };
   document.addEventListener("mode", ({ detail }) => {
@@ -305,7 +305,7 @@
 
   os.addEventListener("click", event => {
     const button = event.target.closest("button");
-    if (button && !button.matches("[data-play], .leave") && button.textContent !== "Empty bin") sound("click");
+    if (button && !button.matches("[data-play], .leave") && button.textContent !== "Empty Recycle Bin") sound("click");
     if (!event.target.closest(".menu, .start") || button?.closest(".menu")) toggleMenu(false);
     if (button?.dataset.run) run(button.dataset.run);
   });

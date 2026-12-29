@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="night">
+<html lang="en-US" data-mode="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eiffel Nuit</title>
-<meta name="description" content="Paris, 10 December 2026">
+<meta name="description" content="Paris, December 10, 2026">
 <meta name="theme-color" content="#090905">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Eiffel Nuit">
-<meta property="og:description" content="Paris, 10 December 2026">
+<meta property="og:description" content="Paris, December 10, 2026">
 <meta property="og:url" content="https://jaramana.github.io/eiffel-nuit/">
 <meta property="og:image" content="https://jaramana.github.io/eiffel-nuit/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -42,21 +42,21 @@
 
   data-time   when the picture was taken, for the clock
   data-air    a loop from snd/air/ and its volume
-  data-tint   the colour the picture gave
+  data-tint   the color the picture gave
   --x --w     distance from the left in percent, and the largest width
 -->
 <main>
 
 <section class="walk approach">
-  <figure class="stop" data-time="18:58" data-air="far .14" style="--x:14;--w:250px"><img src="img/story/01-approach-rooftop.avif" alt="Night. The lit tip of the Eiffel Tower behind the roof of a stone apartment building."><figcaption>Cold and rainy</figcaption></figure>
-  <figure class="stop" data-time="18:59" data-air="far .2" data-tint="feuillage" style="--x:62;--w:230px"><img src="img/story/03-approach-hidden-trees.avif" alt="The tower glowing through a screen of black trees." loading="lazy"><figcaption>Dark evening</figcaption></figure>
+  <figure class="stop" data-time="18:58" data-air="far .14" style="--x:14;--w:250px"><img src="img/story/01-approach-rooftop.avif" alt="Night. The lit tip of the Eiffel Tower behind the roof of a stone apartment building."><figcaption lang="fr">Froid et pluvieux</figcaption></figure>
+  <figure class="stop" data-time="18:59" data-air="far .2" data-tint="feuillage" style="--x:62;--w:230px"><img src="img/story/03-approach-hidden-trees.avif" alt="The tower glowing through a screen of black trees." loading="lazy"><figcaption lang="fr">Soir sombre</figcaption></figure>
 </section>
 
 <!-- The tower stands still beside the pictures, and a lit lift climbs it. --rise is its height, from 0 to 1. -->
 <section class="walk up">
   <div class="track" aria-hidden="true"><div class="tower"><canvas class="beacon"></canvas><i class="lift"></i></div></div>
   <figure class="stop" data-time="19:02" data-air="far .3" style="--x:2;--w:250px"><video data-poster="img/story/08-approach-sparkle-halo.avif" muted loop playsinline preload="none" aria-label="White lights glitter across the tower on the hour."><source src="img/story/08-approach-sparkle-halo.av1.mp4" type='video/mp4; codecs="av01.0.04M.10"'><source src="img/story/08-approach-sparkle-halo.mp4" type="video/mp4"></video></figure>
-  <figure class="stop" data-time="19:27" data-air="far .4" style="--x:26;--w:290px"><img src="img/story/10-foot-racing-clouds.avif" alt="Clouds racing behind the tower, seen from its foot." loading="lazy"><figcaption>Solace</figcaption></figure>
+  <figure class="stop" data-time="19:27" data-air="far .4" style="--x:26;--w:290px"><img src="img/story/10-foot-racing-clouds.avif" alt="Clouds racing behind the tower, seen from its foot." loading="lazy"><figcaption lang="fr">Réconfort</figcaption></figure>
   <figure class="stop" data-time="19:54" data-air="tower .25" style="--x:6;--w:250px"><img src="img/story/12-lift-window-rain.avif" alt="The lift window covered in rain, gold light behind it." loading="lazy"></figure>
   <figure class="stop" data-time="19:55" data-air="tower .4" style="--x:30;--w:230px"><video data-poster="img/story/13-lift-ascent.avif" muted loop playsinline preload="none" aria-label="Gold girders fall past as the lift climbs."><source src="img/story/13-lift-ascent.av1.mp4" type='video/mp4; codecs="av01.0.04M.10"'><source src="img/story/13-lift-ascent.mp4" type="video/mp4"></video></figure>
   <figure class="stop" data-time="19:58" data-air="summit .5" data-tint="phare" style="--x:4;--w:290px"><img src="img/story/15-summit-beacon.avif" alt="From the summit, the blue beam crosses the sky above the Champ de Mars." loading="lazy"></figure>
@@ -64,25 +64,25 @@
 </section>
 
 <section class="eyes" data-air="summit 1">
-  <p>Close your eyes</p>
-  <p>Feel the wind and rain</p>
-  <p>Sway with the tower</p>
+  <p lang="fr">Ferme les yeux</p>
+  <p lang="fr">Sens le vent et la pluie</p>
+  <p lang="fr">Tangue avec la tour</p>
 </section>
 
 <section class="walk city">
-  <figure class="stop" data-time="20:07" data-air="summit .1" style="--x:52;--w:260px"><img src="img/story/18-summit-city-lights.avif" alt="Paris from the top at night, thousands of small lights." loading="lazy"><figcaption>Tranquil</figcaption></figure>
+  <figure class="stop" data-time="20:07" data-air="summit .1" style="--x:52;--w:260px"><img src="img/story/18-summit-city-lights.avif" alt="Paris from the top at night, thousands of small lights." loading="lazy"><figcaption lang="fr">Tranquille</figcaption></figure>
   <figure class="stop cities" data-time="20:14" data-air="summit .14">
-    <img style="--at:100.7" src="img/story/city-baghdad.avif" alt="The summit panel for Baghdad. 3 863 km, and the Baghdad Tower at 205 m." loading="lazy">
-    <img style="--at:108.6" src="img/story/city-damascus.avif" alt="The summit panel for Damascus. 3 278 km, and the Damascus Tower at 104 m." loading="lazy">
-    <img style="--at:282" src="img/story/city-havana.avif" alt="The summit panel for Havana. 7 718 km, and the Focsa building at 121 m." loading="lazy">
+    <img style="--at:100.7" src="img/story/city-baghdad.avif" alt="The summit panel for Baghdad. 3,863 km, and the Baghdad Tower at 205 m." loading="lazy">
+    <img style="--at:108.6" src="img/story/city-damascus.avif" alt="The summit panel for Damascus. 3,278 km, and the Damascus Tower at 104 m." loading="lazy">
+    <img style="--at:282" src="img/story/city-havana.avif" alt="The summit panel for Havana. 7,718 km, and the Focsa building at 121 m." loading="lazy">
   </figure>
 </section>
 
 <section class="walk down">
   <div class="track" aria-hidden="true"><div class="tower"><i class="lift"></i></div></div>
   <figure class="stop" data-time="20:25" data-air="tower .3" style="--x:62;--w:260px"><img src="img/story/22-descent-look-up.avif" alt="Looking up through the tower from the stairs." loading="lazy"></figure>
-  <figure class="stop" data-time="20:29" data-air="cables .4" style="--x:40;--w:290px"><img src="img/story/27-descent-stairs.avif" alt="Empty steel stairs, wet, caged in mesh, turning at a landing." loading="lazy"><figcaption>Solitude</figcaption></figure>
-  <figure class="stop" data-time="20:31" data-air="cables .75" style="--x:66;--w:230px"><video data-poster="img/story/25-descent-cables.avif" muted loop playsinline preload="none" aria-label="Lift cables tremble between the girders."><source src="img/story/25-descent-cables.av1.mp4" type='video/mp4; codecs="av01.0.04M.10"'><source src="img/story/25-descent-cables.mp4" type="video/mp4"></video><figcaption>Humming</figcaption></figure>
+  <figure class="stop" data-time="20:29" data-air="cables .4" style="--x:40;--w:290px"><img src="img/story/27-descent-stairs.avif" alt="Empty steel stairs, wet, caged in mesh, turning at a landing." loading="lazy"><figcaption lang="fr">Solitude</figcaption></figure>
+  <figure class="stop" data-time="20:31" data-air="cables .75" style="--x:66;--w:230px"><video data-poster="img/story/25-descent-cables.avif" muted loop playsinline preload="none" aria-label="Lift cables tremble between the girders."><source src="img/story/25-descent-cables.av1.mp4" type='video/mp4; codecs="av01.0.04M.10"'><source src="img/story/25-descent-cables.mp4" type="video/mp4"></video><figcaption lang="fr">Bourdonnement</figcaption></figure>
   <figure class="stop" data-time="20:34" data-air="tower 1" data-tint="or" style="--x:42;--w:280px"><img src="img/story/31-descent-gold-beam.avif" alt="One wide riveted beam, lit gold, and the dark city beside it." loading="lazy"></figure>
 </section>
 
@@ -112,7 +112,7 @@
 </section>
 
 <section class="plate colour" data-air="far .1" aria-labelledby="colour-title">
-  <h2 id="colour-title">Colour</h2>
+  <h2 id="colour-title">Color</h2>
   <div class="columns"></div>
 </section>
 
@@ -162,7 +162,7 @@
   <h2 id="making-title">Making of</h2>
 
   <article class="wide">
-    <h3>10 December 2026, 18:58 to 20:47</h3>
+    <h3>December 10, 2026, 18:58 to 20:47</h3>
     <div class="roll"></div>
   </article>
 
