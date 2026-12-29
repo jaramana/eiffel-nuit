@@ -1,5 +1,5 @@
 const DOWNLOADS = {
- "sheet": "PDF, 63 KB",
+ "sheet": "PDF, 62 KB",
  "css": "ZIP, 123 KB",
  "sparkle": "JS, 6 KB",
  "sounds": "ZIP, 3 MB",

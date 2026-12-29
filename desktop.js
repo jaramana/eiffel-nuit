@@ -167,31 +167,29 @@
   // Programs
 
   const PHOTOS = [
-    ["03-approach-hidden-trees", "hidden.jpg", "The tower behind black trees"],
-    ["04-approach-clearing", "clearing.jpg", "The trees open"],
-    ["09-foot-axis", "mist.jpg", "Low cloud over the tip"],
-    ["12-lift-window-rain", "rain.jpg", "Rain on the lift window"],
-    ["15-summit-beacon", "beacon.jpg", "The beam, from the summit"],
-    ["18-summit-city-lights", "paris.jpg", "Paris from the top"],
-    ["21-distances-havana-belmopan", "havana.jpg", "Havana, 7,718 km away"],
-    ["31-descent-gold-beam", "gold.jpg", "One girder and the city"],
-    ["35-paint-skin", "paint.jpg", "Decades of paint"],
-    ["38-exit-zenith", "zenith.jpg", "Straight up, between the four legs"],
+    ["03-approach-hidden-trees", "hidden.jpg", "trees"],
+    ["04-approach-clearing", "clearing.jpg", "clearing"],
+    ["09-foot-axis", "mist.jpg", "mist"],
+    ["12-lift-window-rain", "rain.jpg", "rain"],
+    ["15-summit-beacon", "beacon.jpg", "beam"],
+    ["18-summit-city-lights", "paris.jpg", "city"],
+    ["21-distances-havana-belmopan", "havana.jpg", "Havana"],
+    ["31-descent-gold-beam", "gold.jpg", "girder"],
+    ["35-paint-skin", "paint.jpg", "paint"],
+    ["38-exit-zenith", "zenith.jpg", "zenith"],
   ];
-  const TOILET = [["37-red-room-stall", "red-room.jpg", "The red room"]];
+  const TOILET = [["37-red-room-stall", "red-room.jpg", "red room"]];
   const WALLS = ["Zenith", "Clearing", "Paris", "Rain"];
   const EVENTS = { startup: "Start Eiffel Nuit", click: "Click", notify: "Notify", error: "Error", shutdown: "Shut down" };
   let wall = "Zenith", glittering = true;
-  let note = `Eiffel Nuit
-10 December 2026
+  let note = `10 December 2026
 
-18:58  First photograph, from the street.
-20:47  Last one, straight up between the four legs.
-
-Rain. Solitude. Open air.
-Warmth from within.
-
-This page is yours. Write on it.`;
+18:58  rain, cold
+18:59  evening, dark
+19:27  apart
+20:07  quiet
+20:29  solitude
+20:31  hum`;
 
   const paper = (name = wall, small = "") => `img/wallpapers/${name.toLowerCase()}${small}.avif`;
 
@@ -283,7 +281,7 @@ This page is yours. Write on it.`;
     bin: { title: "Bin", icon: ICONS.bin, size: [300, 250], fill: body => {
       folder(body, TOILET);
       body.insertAdjacentHTML("beforeend", `<div class="row"><button class="key">Empty bin</button><p class="status">1 photo</p></div>`);
-      $(".key", body).addEventListener("click", () => alert("Bin", "Cannot delete red-room.jpg. It is occupied."));
+      $(".key", body).addEventListener("click", () => alert("Bin", "Cannot delete red-room.jpg. The file is in use."));
     } },
   };
   document.addEventListener("mode", ({ detail }) => {
@@ -339,7 +337,7 @@ This page is yours. Write on it.`;
     sound("notify");
   }
 
-  balloon.innerHTML = `<p>The tower is sparkling.</p><button class="go">Watch</button><button class="shut" aria-label="Dismiss">${MARKS.close}</button>`;
+  balloon.innerHTML = `<p>Sparkle</p><button class="go">Watch</button><button class="shut" aria-label="Dismiss">${MARKS.close}</button>`;
   $(".go", balloon).addEventListener("click", () => { balloon.hidden = true; run("film"); });
   $(".shut", balloon).addEventListener("click", () => balloon.hidden = true);
 
@@ -354,7 +352,7 @@ This page is yours. Write on it.`;
     screen.dataset.power = state;
     os.inert = state !== "on";
     $(".power").setAttribute("aria-pressed", state !== "off");
-    $(".goodbye").textContent = state === "goodbye" ? "The lights are out. You can walk home now." : "";
+    $(".goodbye").textContent = state === "goodbye" ? "It is now safe to turn off your computer." : "";
     if (state === "boot") {
       hang(wall);
       sound("startup");

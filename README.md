@@ -1,15 +1,13 @@
 # Eiffel Nuit
 
-A small style booklet from one rainy evening at the Eiffel Tower, 10 December 2026.
+A style booklet. Eiffel Tower, 10 December 2026.
 
 ## Background
 
-The page follows the visit up and down the tower, then collects its letters,
-sounds and colours. There are wallpapers, a sound set, a ringtone and a
-Windows theme to download.
+One visit, up and down the tower, with letters, sounds, colours and downloads.
 
-This is a personal project, made for fun. It is not commercial, and it is not
-affiliated with the Eiffel Tower, Microsoft or Compaq.
+Personal project, not commercial. Not affiliated with the Eiffel Tower,
+Microsoft or Compaq.
 
 ## Tools used
 
